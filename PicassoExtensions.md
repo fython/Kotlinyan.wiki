@@ -3,7 +3,7 @@ PicassoExtensions 是来自 `moe.feng.kotlinyan:kotlinyan-picasso-support` 模�
 
 ## 在 ImageView 上异步加载
 
-当你想要从一个地址中加载图片是，
+当你想要从一个地址中加载图片时，
 在 Java 上使用 Picasso 的写法是这样的：
 ```java
 Picasso.with(context).load("http://wx1.sinaimg.cn/large/6f76b6dagy1fg5rg39y07j20r80hskbd.jpg").into(imageView);
