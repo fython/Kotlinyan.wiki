@@ -4,6 +4,7 @@ According to your requirement, introduce these modules to your project.
 
 - `library-common` ： Android Common Functions & Extensions
 - `library-picasso-support` : [Picasso](https://github.com/square/picasso) Extensions. Provide a easy way to lazy load images into ImageView.
+- `library-recyclerview-support` : RecyclerView Extensions. Provide OnLoadMoreListener
 
 First, add it in your root build.gradle at the end of repositories:
 
@@ -40,6 +41,7 @@ class MainActivity: AppCompatActivity(), AndroidExtensions, ... {
 
 - `library-common` ： Android 常用方法扩展
 - `library-picasso-support` : [Picasso](https://github.com/square/picasso) 扩展，为 ImageView 提供更加简单的 Lazy Load 方法
+- `library-recyclerview-support` : RecyclerView 扩展，提供了一个 onLoadMore 事件监听
 
 导入时，先在项目根目录下的 `build.gradle` 加入下列代码：
 
