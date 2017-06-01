@@ -17,7 +17,7 @@ imageView.loadUrl = "http://wx1.sinaimg.cn/large/6f76b6dagy1fg5rg39y07j20r80hskb
 
 是不是简便多了？
 
-除此了传入 String 让 Picasso 进行加载，还可以使用 Uri 或者 File。
+除了传入 String 地址让 Picasso 进行加载，还可以使用 Uri 或者 File。
 
 比如：
 ```kotlin
