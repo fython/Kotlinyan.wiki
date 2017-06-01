@@ -6,6 +6,8 @@ class StringResources internal constructor(private val res: Resources) {
 	operator fun get(id: Int) : String? = res.getString(id)
 }
 ```
+***
+
 
 该扩展借助 Kotlin 扩展方法、成员变量的特性，为 Android 资源获取提供了更加便利直观的方法。
 
