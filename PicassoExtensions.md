@@ -30,6 +30,26 @@ imageView.loadFile = File(externalPath) // 使用 File
 imageView.picassoCallback = object : Callback { ... }
 ```
 
+## 设置 Placeholder
+
+在 0.1.3 版本开始，Kotlinyan 扩展了 ImageView 属性 `placeholderResource : Int` & `placeholder : Drawable`。
+
+当你想在 Picasso 加载时显示 Placeholder 只需设置这两个属性其中之一即可。
+
+## 应用 Picasso 请求
+
+如果 PicassoExtensions 提供的扩展属性还不能满足需求，希望能够直接获得 RequestCreator 进行设置，则需要用到 `ImageView.picassoRequestTransform`。
+
+例如：
+
+```kotlin
+imageView.picassoRequestTransform {
+    ...
+    memoryPolicy(...)
+    networkPolicy(...)
+}
+```
+
 ## 启用 Material 渐变动画
 
 如果你使用上述方法加载图片，在传入图片位置前调用 `imageView.enableMaterialPicassoAnimation()` 即可。（会覆盖 picassoCallback）
