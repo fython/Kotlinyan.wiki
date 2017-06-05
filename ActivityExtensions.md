@@ -31,7 +31,7 @@ runWithPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) {
 	toast("Permission granted")
 	saveFile(context, file, data)
 } ?: run {
-	// 应用获取权限时被拒绝，需要解释
+	// 应用获取权限时被拒绝，再次请求前需要解释（“?: run” 区块不可省略，如果不想解释请看下面）
 	toast("Permission should show rationale.")
 	AlertDialog.Builder(this)
 		.setTitle("Permission Denied")
@@ -42,6 +42,20 @@ runWithPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) {
 		.show()
 }
 ```
+
+**如果你认为被拒绝后再次请求时不需要向用户解释则可以使用：**
+
+```kotlin
+runWithPermissionNoRationale(Manifest.permission.WRITE_EXTERNAL_STORAGE) {
+	// 应用已经拥有权限许可，可以执行相关代码
+	toast("Permission granted")
+	saveFile(context, file, data)
+}
+```
+
+> Q: 什么时候应用会向用户解释？
+>
+> A: 根据 Android 权限控制设计，用户曾拒绝应用请求权限，但没有勾选不再询问，下一次应用请求的时候则会进行解释。
 
 #### 处理成功、拒绝的返回结果
 
