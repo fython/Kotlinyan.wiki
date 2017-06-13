@@ -82,3 +82,52 @@ Toolbar 文本颜色会跟随主题设定生效，但 MenuItem 有时不会生�
 ## 启用透明状态栏
 
 在 `onCreate` 时调用 `initTransparentStatusBar()` 可启用透明状态栏，不提供布局调整，请自行学习。
+
+## 创建 AlertDialog
+
+利用 Kotlin 特性，使用更简洁的方式代替 Builder 模式的链式调用创建 AlertDialog。
+
+原来在 Java 上需要这样写：
+```java
+new AlertDialog.Builder(this)
+               .setTitle(R.id.dialog_title)
+               .setMessage(R.id.dialog_message)
+               .setCancelable(true)
+               .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                         hello();
+                    }
+               })
+               .show();
+```
+
+引入 Kotlinyan 后的 Kotlin 写法是：
+```kotlin
+buildAlertDialog {
+    titleRes = R.id.dialog_title
+    messageRes = R.id.dialog_message
+    isCancelable = true
+    positiveButton(android.R.string.ok) { _, _ ->
+        hello()
+    }
+    // 这里还可以继续调用 AlertDialog.Builder 自带的函数或者 Kotlinyan 扩展提供的参数
+}.show()
+```
+
+Kotlinyan 扩展后 `AlertDialog.Builder` 新增的参数：
+
+- **title** 标题 (String) / **titleRes** 标题资源 ID (Int)
+- **message** 消息文本 (String) / **messageRes** 消息文本资源 ID (Int)
+- **positiveButton 函数** 设置确认按钮事件
+- **negativeButton 函数** 设置取消按钮事件
+- **neutralButton 函数** 设置中立按钮事件
+- **view** 自定义布局 (View) / **viewRes** 自定义布局资源 ID (Int)
+- **customTitle** 自定义标题布局 (View)
+- **icon** 图标 (Drawable) / **iconRes** 图表资源 ID (Int)
+- **iconAttribute** 图标 attr (Int)
+- **onCancel** 取消事件 ((DialogInterface) -> Unit)
+- **onDismiss** 关闭事件 ((DialogInterface) -> Unit)
+- **onKey** 按键回调 (DialogInterface.OnKeyListener)
+- **onItemSelected** 选项事件 (AdapterView.OnItemSelectedListener)
+
+如果你想使用 AppCompat v7 包里面的 `android.support.v7.app.AlertDialog`，请引入 `:kotlinyan-appcompat-support` 的 `AppCompatExtensions`，使用 `buildV7AlertDialog { ... }` 代替 `buildAlertDialog { ... }`。
